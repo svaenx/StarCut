@@ -12,7 +12,7 @@ DL = os.path.join(BASE, "downloads"); OUT = os.path.join(BASE, "output")
 os.makedirs(DL, exist_ok=True); os.makedirs(OUT, exist_ok=True)
 POOL = ThreadPoolExecutor(max_workers=4)  # 4 параллельных скачивания
 
-app = FastAPI(title="YT Mixer")
+app = FastAPI(title="StarCut")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
 
@@ -116,7 +116,7 @@ def merge(req: MergeReq):
         out_file = os.path.join(OUT, job_id + ".mp4")
         if req_fast:
             # быстрый режим: копирование потоков (~в 20 раз быстрее).
-            # ⚠️ Работает надёжно только если все ролики одного формата!
+            # Работает надёжно только если все ролики одного формата!
             cmd = ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", lst,
                    "-c", "copy", "-movflags", "+faststart", out_file]
         else:

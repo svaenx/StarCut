@@ -33,12 +33,21 @@ textarea { width:100%; min-height:130px; resize:vertical; border-radius:12px;
 textarea:focus { border-color:#7c4dff; box-shadow:0 0 0 3px rgba(124,77,255,.2); }
 
 .row { display:flex; align-items:center; gap:12px; margin-top:12px; flex-wrap:wrap; }
-.btn { border:none; cursor:pointer; border-radius:10px; padding:11px 20px; font-size:14px;
-  font-weight:600; transition:.18s; color:#fff; }
-.btn.primary { background:#fff; color:#000; box-shadow:0 4px 24px rgba(255,255,255,.25); }
-.btn.primary:hover { transform:translateY(-2px); box-shadow:0 8px 32px rgba(255,255,255,.45); }
-.btn.ghost { background:transparent; border:1px solid rgba(255,255,255,.35); }
-.btn.ghost:hover { background:rgba(255,255,255,.12); }
+.btn { border:none; cursor:pointer; border-radius:12px; padding:12px 26px; font-size:14px;
+  font-weight:700; letter-spacing:.4px; transition:all .18s ease; position:relative; overflow:hidden; }
+.btn.primary { background:linear-gradient(180deg,#ffffff 0%,#d9d9d9 100%); color:#000;
+  border:1px solid #fff;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.9), 0 6px 24px rgba(255,255,255,.18), 0 2px 8px rgba(0,0,0,.6); }
+.btn.primary::after { content:''; position:absolute; top:0; left:-90%; width:45%; height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);
+  transform:skewX(-20deg); transition:left .45s ease; }
+.btn.primary:hover { transform:translateY(-2px);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.9), 0 12px 36px rgba(255,255,255,.35), 0 4px 12px rgba(0,0,0,.6); }
+.btn.primary:hover::after { left:140%; }
+.btn.primary:active { transform:translateY(0) scale(.98); }
+.btn.ghost { background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.25);
+  backdrop-filter:blur(6px); color:#fff; }
+.btn.ghost:hover { border-color:rgba(255,255,255,.65); background:rgba(255,255,255,.1); transform:translateY(-2px); }
 .btn.danger { background:rgba(255,60,90,.18); color:#ff5c7a; }
 .btn.danger:hover { background:rgba(255,60,90,.32); }
 .btn.small { padding:6px 14px; font-size:12px; }

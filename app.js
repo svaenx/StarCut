@@ -87,12 +87,12 @@ function renderStats() {
 
 function renderQueue() {
   const el = $('#queue');
-  if (!queue.length) { el.innerHTML = '<div class="empty">Очередь пуста — вставь ссылки выше ⬆️</div>'; return; }
+  if (!queue.length) { el.innerHTML = '<div class="empty">Очередь пуста — вставь ссылки выше</div>'; return; }
   el.innerHTML = '';
   queue.forEach((v, i) => {
     const d = document.createElement('div');
     d.className = 'clip'; d.draggable = true; d.dataset.id = v.key;
-    const badge = { queued: '⏳ В очереди', downloading: '⬇️ Загрузка…', ready: '✅ Готово', error: '❌ Ошибка' }[v.status];
+    const badge = { queued: 'В очереди', downloading: 'Загрузка…', ready: 'Готово', error: 'Ошибка' }[v.status];
     const pl = PLATFORMS[v.platform];
     d.innerHTML = `
       <span class="idx">#${i + 1}</span>
@@ -103,7 +103,7 @@ function renderQueue() {
       </div>
       <span class="badge ${v.status}">${badge}</span>
       <div class="acts">
-        <button class="mini add" title="Добавить в конец таймлайна">＋ в монтаж</button>
+        <button class="mini add" title="Добавить в конец таймлайна">В монтаж</button>
         <button class="mini del" title="Убрать из очереди">✕</button>
       </div>`;
     d.addEventListener('dragstart', e => { dragId = v.key; e.dataTransfer.effectAllowed = 'copy'; });
@@ -118,7 +118,7 @@ function renderQueue() {
 
 function renderTimeline() {
   const el = $('#timeline');
-  if (!timeline.length) { el.innerHTML = '<div class="empty">Таймлайн пуст — перетащи сюда видео из очереди 👇</div>'; return; }
+  if (!timeline.length) { el.innerHTML = '<div class="empty">Таймлайн пуст — перетащи сюда видео из очереди</div>'; return; }
   el.innerHTML = '';
   timeline.forEach((key, i) => {
     const v = queue.find(q => q.key === key); if (!v) return;
@@ -207,8 +207,8 @@ function setBackend(ok) {
   const el = $('#backendStatus');
   el.className = 'backend-status ' + (ok ? 'ok' : 'err');
   el.textContent = ok
-    ? '✅ Сервер подключён — видео реально скачиваются и склеиваются.'
-    : '⚠️ Сервер не запущен. Запусти: pip install -r requirements.txt && uvicorn server:app --port 8000. Сайт работает без него, но склейка недоступна.';
+    ? 'Сервер подключён — видео реально скачиваются и склеиваются.'
+    : 'Сервер не запущен. Запусти: pip install -r requirements.txt && uvicorn server:app --port 8000. Сайт работает без него, но склейка недоступна.';
 }
 
 async function startDownloads() {
@@ -260,10 +260,10 @@ $('#btnExport').onclick = async () => {
       if (s.status === 'finished') {
         done = true; bar.style.width = '100%';
         window.location = '/api/result/' + j.job_id;
-        st.textContent = '✅ Готово! Файл скачивается.';
+        st.textContent = 'Готово! Файл скачивается.';
       } else if (s.status === 'error') { done = true; throw new Error(s.error || 'ошибка склейки'); }
     }
-  } catch (e) { st.textContent = '❌ ' + e.message; }
+  } catch (e) { st.textContent = 'Ошибка: ' + e.message; }
   btn.disabled = false;
   $('#renderWarn').classList.add('hidden');
   window.onbeforeunload = null; // рендер закончился — вкладку можно закрывать
