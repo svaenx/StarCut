@@ -164,4 +164,4 @@ def result(job_id: str):
         raise HTTPException(404, "not ready")
     return FileResponse(m["file"], media_type="video/mp4", filename="yt-mixer-result.mp4")
 
-app.mount("/", StaticFiles(directory=BASE, html=True), name="root")  # в конце: API-роуты выше и имеют приоритет
+app.mount("/", StaticFiles(directory=BASE, html=True), name="root")

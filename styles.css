@@ -125,3 +125,5 @@ footer { text-align:center; padding:24px; font-size:12px; opacity:.4; }
 .timeline.dragover { border-color:#fff; background:rgba(255,255,255,.05); }
 .clip.insert-here { box-shadow:-4px 0 0 0 #fff; background:rgba(255,255,255,.14); }
 .stat b { color:#fff; }
+
+#playerModal.hidden { display:none !important; }
