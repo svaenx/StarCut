@@ -104,7 +104,8 @@ footer { text-align:center; padding:24px; font-size:12px; opacity:.4; }
 .chk { font-size:13px; opacity:.85; display:flex; align-items:center; gap:6px; cursor:pointer; }
 
 .modal { position:fixed; inset:0; z-index:100; background:rgba(0,0,0,.8); backdrop-filter:blur(6px);
-  display:flex; align-items:center; justify-content:center; }
+  display:none; align-items:center; justify-content:center; }
+.modal.open { display:flex; }
 .modal-box { position:relative; width:min(920px, 92vw); }
 .modal-box iframe { width:100%; aspect-ratio:16/9; border:none; border-radius:14px; box-shadow:0 20px 60px rgba(0,0,0,.6); }
 .modal-close { position:absolute; top:-14px; right:-14px; width:36px; height:36px; border-radius:50%;

@@ -67,7 +67,7 @@ function openPlayer(v) {
   else if (v.platform === 'vimeo') src = `https://player.vimeo.com/video/${v.id}`;
   else if (v.platform === 'coub') src = `https://coub.com/embed/${v.id}`;
   if (src) {
-    $('#playerModal').classList.remove('hidden');
+    $('#playerModal').classList.add('open');
     $('#playerFrame').src = src;
   } else {
     window.open(v.url, '_blank'); // VK не даёт простого embed — открываем оригинал
@@ -284,7 +284,7 @@ if ('serviceWorker' in navigator) {
 }
 
 function closePlayer() {
-  $('#playerModal').classList.add('hidden');
+  $('#playerModal').classList.remove('open');
   $('#playerFrame').src = ''; // останавливаем воспроизведение
 }
 $('#modalClose').onclick = closePlayer;
