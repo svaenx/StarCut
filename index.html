@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YT Mixer — сборщик и монтажёр видео</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="icon.svg">
+</head>
+<body>
+<canvas id="stars"></canvas>
+<div class="bg-glow"></div>
+
+<header class="topbar">
+  <div class="logo">🎬 <span>YT</span> Mixer</div>
+  <div class="stats">
+    <div class="stat"><b id="statTotal">0</b><i>в очереди</i></div>
+    <div class="stat"><b id="statReady">0</b><i>загружено</i></div>
+    <div class="stat"><b id="statTimeline">0</b><i>в монтаже</i></div>
+  </div>
+</header>
+
+<main>
+  <!-- ШАГ 1: ССЫЛКИ -->
+  <section class="card">
+    <h2>1️⃣ Вставь ссылки на YouTube-видео</h2>
+    <p class="hint">Одна ссылка на строку. Поддерживаются обычные ссылки, youtu.be и YouTube Shorts. Лимит очереди — 2000 видео.</p>
+    <textarea id="linksInput" placeholder="https://www.youtube.com/watch?v=...\nhttps://youtu.be/...\nhttps://www.youtube.com/shorts/..."></textarea>
+    <div class="row">
+      <select id="quality" class="sel" title="Качество загрузки (ниже = быстрее)">
+        <option value="1080">1080p (медленно)</option>
+        <option value="720" selected>720p (оптимально)</option>
+        <option value="480">480p (быстро)</option>
+        <option value="360">360p (максимум скорости)</option>
+      </select>
+      <button class="btn primary" id="btnAdd">➕ Добавить в очередь</button>
+      <button class="btn ghost" id="btnDemo">🎲 Демо (5 ссылок)</button>
+      <span class="counter" id="queueCounter"></span>
+    </div>
+    <div id="backendStatus" class="backend-status"></div>
+  </section>
+
+  <!-- ШАГ 2: ОЧЕРЕДЬ -->
+  <section class="card">
+    <h2>2️⃣ Очередь загрузки <button class="btn small danger right" id="btnClearQueue">Очистить</button></h2>
+    <div id="queue" class="queue">
+      <div class="empty">Очередь пуста — вставь ссылки выше ⬆️</div>
+    </div>
+  </section>
+
+  <!-- ШАГ 3: МОНТАЖ -->
+  <section class="card">
+    <h2>3️⃣ Монтаж — расставь видео в нужном порядке</h2>
+    <p class="hint">Перетащи сюда видео из очереди (или кнопкой «＋ в монтаж»). Порядок на таймлайне = порядок в итоговом ролике:
+    перетаскивай блоки мышкой, чтобы расставить как надо, лишние убирай крестиком. Когда порядок готов — жми «Склеить и скачать».</p>
+    <div class="warn hidden" id="renderWarn">⚠️ <b>Идёт рендер!</b> Не закрывай и не перезагружай страницу — иначе готовое видео не соберётся и придётся начинать склейку заново.</div>
+    <div id="timeline" class="timeline">
+      <div class="empty">Таймлайн пуст — перетащи сюда видео из очереди 👇</div>
+    </div>
+    <div class="row">
+      <label class="chk"><input type="checkbox" id="fastMerge"> ⚡ Быстрый режим (только если все ролики одного формата)</label>
+      <button class="btn primary" id="btnExport">🚀 Склеить и скачать</button>
+      <button class="btn ghost" id="btnClearTimeline">Очистить таймлайн</button>
+      <span class="counter" id="exportStatus"></span>
+    </div>
+    <div class="progress-wrap hidden" id="exportProgressWrap">
+      <div class="progress"><div class="bar" id="exportBar"></div></div>
+    </div>
+  </section>
+</main>
+
+<footer>YT Mixer · загрузка через yt-dlp · склейка через ffmpeg</footer>
+
+<div class="modal hidden" id="playerModal">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose">✕</button>
+    <iframe id="playerFrame" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
