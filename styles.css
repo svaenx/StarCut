@@ -12,7 +12,10 @@ body { background:#000; color:#f2f4f8; min-height:100vh; }
 .topbar { display:flex; align-items:center; justify-content:space-between;
   padding:18px 32px; border-bottom:1px solid rgba(255,255,255,.07);
   backdrop-filter:blur(10px); position:sticky; top:0; z-index:10; background:rgba(11,14,23,.75); }
-.logo { font-size:24px; font-weight:800; }
+.logo { font-size:26px; font-weight:800; letter-spacing:1px; display:flex; align-items:center; gap:9px; }
+.logo svg { filter:drop-shadow(0 0 10px rgba(140,170,255,.55)); }
+.logo span { background:linear-gradient(90deg,#fff,#8ab4ff); -webkit-background-clip:text; background-clip:text; color:transparent;
+  text-shadow:0 0 24px rgba(140,170,255,.35); }
 .logo span { background:linear-gradient(90deg,#7c4dff,#00d2ff); -webkit-background-clip:text; background-clip:text; color:transparent; }
 .stats { display:flex; gap:22px; }
 .stat { text-align:center; }
@@ -137,3 +140,9 @@ footer { text-align:center; padding:24px; font-size:12px; opacity:.4; }
 .stat b { color:#fff; }
 
 #playerModal.hidden { display:none !important; }
+
+.disk { font-size:12px; font-weight:600; opacity:.75; margin-left:10px; }
+.disk.over { color:#ff5c7a; opacity:1; animation:pulse-warn 1.2s ease-in-out infinite; }
+.num-in { width:70px; background:rgba(0,0,0,.35); color:#fff; border:1px solid rgba(255,255,255,.15);
+  border-radius:8px; padding:6px 8px; font-size:13px; outline:none; }
+.num-in:focus { border-color:#fff; }

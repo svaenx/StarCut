@@ -53,6 +53,7 @@ function plIcon(v, size = 20) {
 
 function thumbFor(v) {
   if (v.platform === 'yt') return `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
+  if (v.platform === 'demo') return `demo${v.id}.jpg`;
   return PLATFORMS[v.platform].icon;
 }
 
@@ -66,6 +67,7 @@ function openPlayer(v) {
   else if (v.platform === 'tiktok') src = `https://www.tiktok.com/embed/${v.id}`;
   else if (v.platform === 'vimeo') src = `https://player.vimeo.com/video/${v.id}`;
   else if (v.platform === 'coub') src = `https://coub.com/embed/${v.id}`;
+  else if (v.platform === 'demo') src = `demo${v.id}.mp4`;
   if (src) {
     $('#playerModal').classList.add('open');
     $('#playerFrame').src = src;
@@ -78,11 +80,23 @@ function openPlayer(v) {
 function render() {
   renderQueue(); renderTimeline(); renderStats();
 }
+function diskLimitGB() {
+  return parseFloat(document.querySelector('#diskLimit').value) || 100;
+}
+function diskUsedGB() {
+  return queue.reduce((a, v) => a + (v.size || 0), 0) / 1e9;
+}
 function renderStats() {
   $('#statTotal').textContent = queue.length;
   $('#statReady').textContent = queue.filter(v => v.status === 'ready').length;
   $('#statTimeline').textContent = timeline.length;
   $('#queueCounter').textContent = queue.length ? `${queue.length} / ${MAX_QUEUE}` : '';
+  const used = diskUsedGB(), limit = diskLimitGB();
+  const du = $('#diskUsage');
+  if (queue.length) {
+    du.textContent = `Диск: ${used.toFixed(1)} / ${limit} ГБ`;
+    du.className = 'disk' + (used > limit * 0.9 ? ' over' : '');
+  } else { du.textContent = ''; du.className = 'disk'; }
 }
 
 function renderQueue() {
@@ -179,7 +193,22 @@ $('#btnAdd').onclick = async () => {
 };
 
 const DEMO = ['dQw4w9WgXcQ','9bZkp7q19f0','kJQP7kiw5Fk','JGwWNGJdvx8','RgKAFK5djSk'];
-$('#btnDemo').onclick = () => { $('#linksInput').value = DEMO.map(id => `https://youtu.be/${id}`).join('\n'); };
+$('#btnDemo').onclick = async () => {
+  let added = 0;
+  for (let i = 1; i <= 4; i++) {
+    if (queue.some(v => v.key === 'demo:' + i)) continue;
+    let size = 0;
+    try { // узнаём размер файла прямо из репозитория
+      const h = await fetch(`demo${i}.mp4`, { method: 'HEAD' });
+      size = parseInt(h.headers.get('Content-Length') || '0');
+    } catch (_) {}
+    queue.push({ key: 'demo:' + i, platform: 'demo', id: '' + i, url: '',
+                 title: 'Демо-ролик ' + i, status: 'ready', jobId: null, size });
+    added++;
+  }
+  render();
+  if (added) alert('Добавлено ' + added + ' демо-роликов. Перетаскивай их на таймлайн, кликай по картинкам для просмотра!');
+};
 
 async function fetchTitles(keys) {
   for (const key of keys) {
@@ -231,6 +260,7 @@ async function pollJobs() {
       const j = jobs[v.jobId];
       if (!j) continue;
       v.status = j.status === 'finished' ? 'ready' : j.status === 'error' ? 'error' : 'downloading';
+      if (j.size) v.size = j.size;
     }
     renderQueue(); renderStats();
   } catch (_) {}
@@ -242,6 +272,12 @@ $('#btnExport').onclick = async () => {
   if (!timeline.length) { alert('Таймлайн пуст.'); return; }
   const notReady = timeline.filter(key => { const v = queue.find(q => q.key === key); return !v || v.status !== 'ready'; });
   if (notReady.length) { alert(`${notReady.length} видео ещё не загружено на сервер (статус не «Готово»). Дождись загрузки.`); return; }
+  const tlUsed = timeline.reduce((a, key) => { const v = queue.find(q => q.key === key); return a + (v && v.size ? v.size : 0); }, 0) / 1e9;
+  const limit = diskLimitGB();
+  if (tlUsed * 1.7 > limit) {
+    alert(`На сервере не хватит места:\nролики в монтаже занимают ~${tlUsed.toFixed(1)} ГБ,\nа с учётом итогового видео нужно ~${(tlUsed * 1.7).toFixed(1)} ГБ при лимите ${limit} ГБ.\n\nУменьши очередь, поставь 720p вместо 1080p или подними лимит диска.`);
+    return;
+  }
   const btn = $('#btnExport'); btn.disabled = true;
   const wrap = $('#exportProgressWrap'), bar = $('#exportBar'), st = $('#exportStatus');
   wrap.classList.remove('hidden'); bar.style.width = '5%'; st.textContent = 'Отправка задачи…';
@@ -269,6 +305,7 @@ $('#btnExport').onclick = async () => {
   window.onbeforeunload = null; // рендер закончился — вкладку можно закрывать
 };
 
+document.querySelector('#diskLimit').addEventListener('input', renderStats);
 $('#btnClearQueue').onclick = () => { queue = []; timeline = []; render(); };
 $('#btnClearTimeline').onclick = () => { timeline = []; render(); };
 

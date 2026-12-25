@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>YT Mixer — сборщик и монтажёр видео</title>
+<title>StarCut — сборщик и монтажёр видео</title>
 <link rel="stylesheet" href="styles.css">
 <link rel="icon" href="icon.svg">
 </head>
@@ -12,7 +12,7 @@
 <div class="bg-glow"></div>
 
 <header class="topbar">
-  <div class="logo"><span>Star</span>Cut</div>
+  <div class="logo"><svg width="26" height="26" viewBox="0 0 24 24"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#7aa2ff"/></linearGradient></defs><path d="M12 2l2.6 6.6L21 9.3l-5 4.9 1.3 6.8L12 17.8 6.7 21l1.3-6.8-5-4.9 6.4-.7z" fill="url(#lg)"/></svg><span>Star</span>Cut</div>
   <div class="stats">
     <div class="stat"><b id="statTotal">0</b><i>в очереди</i></div>
     <div class="stat"><b id="statReady">0</b><i>загружено</i></div>
@@ -34,7 +34,10 @@
         <option value="360">360p (максимум скорости)</option>
       </select>
       <button class="btn primary" id="btnAdd">Добавить в очередь</button>
-      <button class="btn ghost" id="btnDemo">Демо (5 ссылок)</button>
+      <label class="chk" title="Сколько места на диске твоего сервера">Диск сервера, ГБ:
+        <input type="number" id="diskLimit" value="100" min="5" max="2000" class="num-in">
+      </label>
+      <button class="btn ghost" id="btnDemo">Демо-видео (4 ролика)</button>
       <span class="counter" id="queueCounter"></span>
     </div>
     <div id="backendStatus" class="backend-status"></div>
@@ -42,7 +45,7 @@
 
   <!-- ШАГ 2: ОЧЕРЕДЬ -->
   <section class="card">
-    <h2>Очередь загрузки <button class="btn small danger right" id="btnClearQueue">Очистить</button></h2>
+    <h2>Очередь загрузки <span class="disk" id="diskUsage"></span> <button class="btn small danger right" id="btnClearQueue">Очистить</button></h2>
     <div id="queue" class="queue">
       <div class="empty">Очередь пуста — вставь ссылки выше</div>
     </div>
